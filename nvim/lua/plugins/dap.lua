@@ -41,7 +41,11 @@ return {
     config = function()
       local dap = require("dap")
       local dapview = require("dap-view")
-      require("dap-go").setup()
+      require("dap-go").setup({
+        delve = {
+          args = { "--check-go-version=false" },
+        },
+      })
 
       local unique_configs = {}
       local seen = {}

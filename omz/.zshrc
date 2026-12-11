@@ -467,3 +467,21 @@ export XDG_CONFIG_HOME="$HOME/.config"
 # wait/status/logs/kill), delegate (bg_delegate/bg_result), attested, and
 # attribution features. Drop "fusion" back in to re-enable.
 export PI_BG_FEATURES="process,delegate,attested,attribution"
+
+export PATH="/Users/julianbaumgartner/.local/bin:$PATH"
+# lean-ctx shell hook — begin
+if [ -f "/Users/julianbaumgartner/.config/lean-ctx/shell-hook.zsh" ]; then
+. "/Users/julianbaumgartner/.config/lean-ctx/shell-hook.zsh"
+fi
+# lean-ctx shell hook — end
+export PATH="/Users/julianbaumgartner/.local/bin:$PATH"
+
+# # >>> lean-ctx agent aliases >>>
+# alias claude='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" claude'
+# alias codebuddy='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" codebuddy'
+# alias codex='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" codex'
+# alias gemini='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" gemini'
+# # <<< lean-ctx agent aliases <<<
+
+# To customize prompt, run `p10k configure` or edit ~/dev/dotfiles/.p10k.zsh.
+[[ ! -f ~/dev/dotfiles/.p10k.zsh ]] || source ~/dev/dotfiles/.p10k.zsh

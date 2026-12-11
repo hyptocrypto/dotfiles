@@ -8,6 +8,7 @@ config.font = wezterm.font_with_fallback({
 	"JetBrainsMono Nerd Font",
 	"Symbols Nerd Font Mono",
 })
+config.use_ime = false
 config.freetype_load_target = "Light"
 config.freetype_render_target = "HorizontalLcd"
 config.foreground_text_hsb = { brightness = 0.9, saturation = 1.0, hue = 1.0 }
