@@ -81,11 +81,10 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "sql",
   callback = function()
     vim.keymap.set("n", "<S-CR>", function()
-      require("sqmeow.api").execute_statement()
+      require("sqmeow.api.query").execute_statement()
     end, { buffer = true, desc = "Execute SQL statement" })
     vim.keymap.set("v", "<S-CR>", function()
-      vim.cmd("normal! \27")
-      require("sqmeow.api").execute_selection()
+      require("sqmeow.api.query").execute_selection()
     end, { buffer = true, desc = "Execute selected SQL" })
   end,
   desc = "SQL keymaps",

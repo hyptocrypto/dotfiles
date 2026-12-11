@@ -66,6 +66,13 @@ keep the main context small and push cheap/parallelizable work down a tier:
 Prefer delegating bulk searching/reading to `scout` instead of reading many files
 into the main context. Run independent investigations in parallel.
 
+### Shunt (`shunt_read` / `shunt_write`)
+
+For fast one-shot offloading without subagent startup overhead:
+- **`shunt_read(question, paths)`** — when you already know the file path(s) and need answers from files >350 lines or 3+ files. Keeps raw bytes out of main context. Verify exact lines via targeted `ctx_read(offset, limit)` before editing.
+- **`shunt_write(spec, references, target)`** — for predictable boilerplate (tests, stubs, config, repetitive handlers) matching existing reference files. Writes directly to disk without burning main-model output tokens.
+- Keep **debugging, surgical edits, small files (≤350L), and architectural judgment** on the main model. Use `/shunt off` to bypass the read gate if needed.
+
 ### When to Use Subagents
 
 Use subagents when:

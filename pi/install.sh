@@ -148,16 +148,16 @@ if [ ! -f "$AUTH_FILE" ]; then
     echo "  No auth.json yet - run 'pi', then /login, then re-run ./install.sh."
 elif grep -q '"github-copilot"' "$AUTH_FILE" 2>/dev/null; then
     jq '.defaultProvider = "github-copilot"
-      | .defaultModel = "claude-sonnet-5"
+      | .defaultModel = "gemini-4-neon"
       | .modelThinkingLevels = {
           "github-copilot/claude-opus-5": "high",
           "github-copilot/claude-sonnet-5": "medium",
-          "github-copilot/gemini-3.8-flash": "minimal"
+          "github-copilot/gemini-4-neon": "medium"
         }
       | .enabledModels = [
           "github-copilot/claude-sonnet-5",
           "github-copilot/claude-opus-5",
-          "github-copilot/gemini-3.8-flash"
+          "github-copilot/gemini-4-neon"
         ]' "$PI_DIR/settings.json" >"$PI_DIR/settings.json.tmp" && mv "$PI_DIR/settings.json.tmp" "$PI_DIR/settings.json"
     set_agent_model scout gemini-3.8-flash
     set_agent_model planner claude-sonnet-5
